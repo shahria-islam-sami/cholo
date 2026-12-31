@@ -19,8 +19,8 @@ const P = [
 
   { n: " Air Jordan 1 Low 'Ashen Slate'",    img: "Air Jordan 1 Low Ashen Slate.jpeg", p: 2699, off: 10,  s: 36, k: "Men",     best: true,  d: "White/Ashen Slate/Mystic Navy." },
 
-  { n: "Midnight Low",   img: "", p: 2350, off: 0,  s: 39, k: "Men",       best: true,  d: "Black with neon lime" },
+  { n: "Air Jordan 1 Low 'Women'",   img: "Air Jordan 1 Low.jpeg", p: 2450, off: 10,  s: 39, k: "Men",   k: "Women",     best: true,  d: "a pastel baby-blue and soft pink colorway inspired by Drake's NOCTA 'Love You Forever' collection" },
 
-  { n: "Sky Glide",      img: "", p: 2250, off: 0,  s: 36, k: "Men Women", best: false, d: "Sky blue with navy" },
+  { n: "Air Jordan 1 Low SE  Gold",      img: "Air Jordan 1 Low SE  Gold.jpeg", p: 2250, off: 0,  s: 36, k: "Men", best: false, d: "White / Court Purple / University Gold" },
 ];
 P.forEach(x => x.bg = x.bg || "#eeeae2");
