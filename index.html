@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Cholo Sneakers</title>
+    <meta name="claude:search"
+        content="Cholo is a sneaker shop page. Visitors browse three sneakers, pick sizes, fill a cart and prepare a cash on delivery order. Warm, simple online store layout.">
+    <style>
+        :root {
+            --bg: #f5f3ee;
+            --card: #fff;
+            --ink: #161616;
+            --mut: #55514a;
+            --hero: #ffd9c7;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) {
+                --bg: #141311;
+                --card: #22201d;
+                --ink: #f3f1ec;
+                --mut: #b9b4aa;
+                --hero: #4a2a1c;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme=dark] {
+            --bg: #141311;
+            --card: #22201d;
+            --ink: #f3f1ec;
+            --mut: #b9b4aa;
+            --hero: #4a2a1c;
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.5 system-ui, sans-serif
+        }
+
+        main,
+        header {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        a {
+            color: inherit
+        }
+
+        .hero {
+            background: var(--hero);
+            border-radius: 20px;
+            padding: 40px 28px
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            margin: 0 0 8px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px
+        }
+
+        .card,
+        section.box {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 18px
+        }
+
+        svg {
+            width: 100%;
+            max-height: 150px
+        }
+
+        button,
+        select,
+        input,
+        textarea {
+            font: inherit;
+            width: 100%;
+            min-height: 46px;
+            border-radius: 8px;
+            border: 1px solid var(--mut);
+            padding: 8px 12px;
+            margin-top: 8px;
+            background: var(--card);
+            color: var(--ink)
+        }
+
+        button {
+            background: var(--ink);
+            color: var(--bg);
+            border: 0;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center
+        }
+
+        .row button {
+            width: auto
+        }
+
+        section.box {
+            margin-top: 28px
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            background: linear-gradient(120deg, #2a0a5e, #7b1fa2 55%, #c2185b);
+            color: #fff
+        }
+
+        .hero>div {
+            flex: 1 1 280px
+        }
+
+        h1 {
+            font-size: clamp(2.6rem, 7vw, 4.5rem);
+            line-height: 1.05
+        }
+
+        #big svg {
+            max-height: 320px;
+            transform: rotate(-9deg)
+        }
+
+        .cta {
+            display: inline-block;
+            background: #d7ff3e;
+            color: #161616;
+            padding: 14px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700
+        }
+
+        .pic {
+            border-radius: 12px;
+            padding: 12px;
+            color: #161616
+        }
+
+        .pic svg {
+            max-height: 190px;
+            display: block
+        }
+
+        .card {
+            transition: transform .2s
+        }
+
+        .card:hover {
+            transform: translateY(-6px)
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .card {
+                transition: none
+            }
+        }
+
+        .tick {
+            overflow: hidden;
+            white-space: nowrap;
+            background: #d7ff3e;
+            color: #161616;
+            font-weight: 800;
+            padding: 8px 0
+        }
+
+        .tick div {
+            display: inline-block;
+            animation: run 30s linear infinite
+        }
+
+        @keyframes run {
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        #big svg {
+            animation: float 3s ease-in-out infinite alternate
+        }
+
+        @keyframes float {
+            to {
+                translate: 0 -16px
+            }
+        }
+
+        h1 {
+            font-weight: 900;
+            letter-spacing: -.03em
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 900
+        }
+
+        .pic svg {
+            transform: rotate(-8deg);
+            transition: transform .2s
+        }
+
+        .card:hover .pic svg {
+            transform: rotate(-14deg) scale(1.08)
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .tick div,
+            #big svg {
+                animation: none
+            }
+        }
+
+        .cats {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 5;
+            background: var(--bg);
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            justify-content: safe center;
+            padding: 10px 20px
+        }
+
+        .cats button {
+            width: auto;
+            margin: 0;
+            flex: none;
+            border-radius: 30px;
+            padding: 8px 20px;
+            background: var(--card);
+            color: var(--ink)
+        }
+
+        .cats button[aria-pressed=true] {
+            background: #c2185b;
+            color: #fff
+        }
+
+        #shop {
+            scroll-margin-top: 80px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="tick" aria-label="Cash on delivery. New arrivals.">
+        <div aria-hidden="true">★ NEW ARRIVALS ★ CASH ON DELIVERY ★ NEW ARRIVALS ★ CASH ON DELIVERY ★ NEW ARRIVALS ★
+            CASH ON DELIVERY ★ NEW ARRIVALS ★ CASH ON DELIVERY ★ NEW ARRIVALS ★ CASH ON DELIVERY ★ NEW ARRIVALS ★ CASH
+            ON DELIVERY </div>
+    </div>
+    <header><strong style="font-size:1.8rem">Cholo<span style='color:#ff5a1f'>.</span></strong><a href="#cart">Cart
+            (<span id="n">0</span>)</a></header>
+    <nav class="cats" aria-label="Categories"><button data-c="All" aria-pressed="true">All</button><button data-c="Men"
+            aria-pressed="false">Men</button><button data-c="Women" aria-pressed="false">Women</button></nav>
+    <main>
+        <div class="hero">
+            <div>
+                <h1>WEAR THE HYPE.</h1>
+                <p>Everyday sneakers for Bangladesh. Cash on delivery.</p><a class="cta" href="#shop">Shop now</a>
+            </div>
+            <div id="big"></div>
+        </div>
+        <h2 id="shop">New arrivals</h2>
+        <div class="grid" id="list"></div>
+        <section class="box" id="cart">
+            <h2>Your cart</h2>
+            <div id="items"></div>
+            <h2>Delivery details</h2><label>Name<input id="nm"></label><label>Mobile number<input id="ph"
+                    inputmode="tel"></label><label>Full address<textarea id="ad"></textarea></label>
+            <label>Preferred delivery time<select id="dt">
+                    <option>Any time</option>
+                    <option>Morning (9am-12pm)</option>
+                    <option>Afternoon (12pm-5pm)</option>
+                    <option>Evening (5pm-8pm)</option>
+                </select></label>
+            <button id="go">Prepare order</button>
+            <p id="msg" role="status"></p><textarea id="out" rows="8" hidden aria-label="Order message"></textarea>
+            <p id="wa"></p>
+        </section>
+        <section class="box">
+            <h2>Size guide</h2>
+            <p>Measure your foot from heel to longest toe and message us the length before ordering.</p>
+            <p>Delivery charge, delivery time and exchange terms are confirmed with your order.</p>
+        </section>
+    </main>
+    <footer>
+        <div><strong>cholo<span>.</span></strong>
+            <p>Everyday sneakers for Bangladesh. Lace up and go.</p>
+            <p><b>Cash on delivery</b></p>
+        </div>
+        <div>
+            <h3>Shop</h3><a href="#shop">New arrivals</a><a href="#cart">Your cart</a>
+        </div>
+        <div>
+            <h3>Help</h3>
+            <p>Measure from heel to longest toe to find your size.</p>
+            <p>Delivery charge, time and exchange terms are confirmed with your order.</p>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <p><span id="contact"></span></p>
+        </div>
+        <small>© 2027 Cholo. All rights reserved.</small>
+    </footer>
+    <style>
+        footer {
+            background: #1b1030;
+            color: #f3f1ec;
+            border-top: 6px solid #d7ff3e;
+            margin-top: 40px;
+            padding: 40px max(20px, calc((100% - 1060px)/2)) 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 28px
+        }
+
+        footer strong {
+            font-size: 2.2rem;
+            font-weight: 900
+        }
+
+        footer span,
+        footer h3,
+        footer b {
+            color: #d7ff3e
+        }
+
+        footer h3 {
+            margin: 0 0 10px
+        }
+
+        footer a {
+            display: block;
+            padding: 8px 0;
+            text-decoration: none
+        }
+
+        footer a:hover {
+            text-decoration: underline
+        }
+
+        footer small {
+            grid-column: 1/-1;
+            border-top: 1px solid #ffffff33;
+            padding-top: 16px;
+            text-align: center
+        }
+    </style>
+    <script src="settings.js"></script>
+    <script>
+
+
+        const picture = s => s.img ? `<img src="images/${s.img}" alt="${s.n}" style="width:100%;height:100%;object-fit:cover">` : shoe(s.c || "#888", s.a || "#333", s.g || "#bbb");
+        const shoe = (c, a, g) => `<svg viewBox="0 0 320 180" aria-hidden="true"><ellipse cx="165" cy="160" rx="135" ry="9" opacity=".18"/><path d="M35 128C28 95 36 62 52 52q22 25 58 14l18-14 62 45q30 14 68 18q34 6 34 27z" fill="${c}"/><path d="M36 127C32 103 37 80 46 68q22 26 32 61zM216 114q55 3 70 26H200z" fill="${a}"/><path d="M75 119Q140 125 205 82" fill="none" stroke="${a}" stroke-width="10" stroke-linecap="round"/><path d="M128 70l24-11M143 81l24-11M158 92l24-11M173 102l22-10" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M30 127H290q8 22-16 27H55q-30-2-25-27z" fill="#fffaf0"/><path d="M38 148H283q-4 9-18 9H58q-14 0-20-9z" fill="${g}"/></svg>`;
+        const $ = id => document.getElementById(id); let cart = [];
+        try { cart = JSON.parse(localStorage.cart || "[]").filter(x => P[x.i]) } catch (e) { }
+        // p = price in taka, off = discount percent (0 means no discount)
+        const sale = s => Math.round(s.p * (100 - s.off) / 100);
+        const price = s => s.off > 0 ? `<s style="opacity:.6">৳ ${s.p}</s> ৳ ${sale(s)} <span style="background:#c2185b;color:#fff;border-radius:20px;padding:2px 8px;white-space:nowrap">${s.off}% OFF</span>` : "৳ " + s.p;
+        P.forEach((s, i) => {
+            let o = ""; for (let z = s.s; z <= 44; z++)o += `<option>${z}</option>`;
+            $("list").insertAdjacentHTML("beforeend", `<article class="card"><div class="pic" style="background:${s.bg}">${picture(s)}</div><h3>${s.n}</h3><p>${s.d}</p><b>${price(s)}</b><select id="z${i}" aria-label="Size for ${s.n}">${o}</select><button onclick="add(${i})">Add to cart</button></article>`)
+        });
+        function add(i) { cart.push({ i, z: $("z" + i).value }); draw() }
+        function del(k) { cart.splice(k, 1); draw() }
+        function total() { return "৳ " + cart.reduce((t, x) => t + sale(P[x.i]), 0) + " + delivery" }
+        function draw() {
+            $("n").textContent = cart.length; $("out").hidden = true; $("wa").textContent = $("msg").textContent = "";
+            $("items").innerHTML = cart.length ? cart.map((x, k) => `<div class="row"><span>${P[x.i].n}, size ${x.z}, ৳ ${sale(P[x.i])}</span><button onclick="del(${k})">Remove</button></div>`).join("") + `<p>Total: ${total()}</p>` : "<p>Your cart is empty.</p>";
+            try { localStorage.cart = JSON.stringify(cart) } catch (e) { }
+        }
+        $("go").onclick = () => {
+            const v = ["nm", "ph", "ad"].map(i => $(i).value.trim());
+            if (!cart.length || v.some(x => !x)) { $("msg").textContent = "Add a sneaker and fill in all three details."; return }
+            const t = `Cholo order (cash on delivery)\n${cart.map(x => P[x.i].n + ", size " + x.z + ", ৳ " + sale(P[x.i])).join("\n")}\nTotal: ${total()}\nName: ${v[0]}\nMobile: ${v[1]}\nAddress: ${v[2]}\nDelivery time: ${$("dt").value}`;
+            $("out").value = t; $("out").hidden = false;
+            $("msg").textContent = "Your order is not sent yet. " + (WHATSAPP ? "Tap the link below and press send." : "Copy this message and send it to the shop.");
+            $("wa").innerHTML = WHATSAPP ? `<a target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}">Send order on WhatsApp</a>` : ""
+        };
+        $("big").innerHTML = shoe("#d7ff3e", "#161616", "#00d5ff");
+        document.querySelectorAll(".cats button").forEach(b => b.onclick = () => {
+            document.querySelectorAll(".cats button").forEach(x => x.setAttribute("aria-pressed", x === b));
+            document.querySelectorAll("#list article").forEach((el, i) => el.hidden = b.dataset.c !== "All" && !P[i].k.includes(b.dataset.c) && true);
+            if (b.dataset.c === "Men") document.querySelectorAll("#list article").forEach((el, i) => el.hidden = !P[i].k.split(" ").includes("Men"));
+            $("shop").scrollIntoView()
+        });
+        draw();
+    </script>
+    <style>
+        .off {
+            display: none
+        }
+
+        #toast {
+            position: fixed;
+            left: 50%;
+            bottom: 0;
+            margin-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+            transform: translateX(-50%);
+            background: #d7ff3e;
+            color: #161616;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-weight: 700;
+            z-index: 20;
+            white-space: nowrap
+        }
+
+        #toast:empty {
+            display: none
+        }
+
+        details {
+            padding: 12px 0;
+            border-bottom: 1px solid #8886
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600
+        }
+    </style>
+    <div id="toast" role="status"></div>
+    <script>
+        $("list").insertAdjacentHTML("beforebegin", '<input id="q" type="search" placeholder="Search sneakers or colours" aria-label="Search sneakers" style="margin-bottom:20px"><p id="none" hidden>No sneakers match your search.</p>');
+        $("q").oninput = () => { const q = $("q").value.toLowerCase(); let n = 0; document.querySelectorAll("#list article").forEach((el, i) => { const ok = (P[i].n + " " + P[i].d).toLowerCase().includes(q); el.classList.toggle("off", !ok); if (ok) n++ }); $("none").hidden = n > 0 };
+        const addItem = add; let timer; window.add = i => { addItem(i); $("toast").textContent = P[i].n + " added to cart"; clearTimeout(timer); timer = setTimeout(() => $("toast").textContent = "", 2000) };
+        const order = $("go").onclick; $("go").onclick = () => { const m = $("ph").value.replace(/[\s-]/g, ""); if (m && !/^(\+?88)?01[3-9]\d{8}$/.test(m)) { $("out").hidden = true; $("wa").textContent = ""; $("msg").textContent = "Enter a valid Bangladeshi mobile number, such as 01XXXXXXXXX."; return } order() };
+        document.querySelector("main").insertAdjacentHTML("beforeend", '<section class="box"><h2>Common questions</h2><details><summary>How do I pay?</summary><p>You pay cash when your order is delivered.</p></details><details><summary>How do I order?</summary><p>Choose a size, add to cart, fill in your details and send us the order message.</p></details><details><summary>Which size should I pick?</summary><p>Measure your foot from heel to longest toe and message us the length.</p></details></section>');
+    </script>
+    <style>
+        .social {
+            display: flex;
+            gap: 16px;
+            font-size: 2rem
+        }
+
+        .social a {
+            padding: 4px
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
+    <script>
+
+
+
+
+        document.querySelector("footer small").insertAdjacentHTML("beforebegin", '<div><h3>Follow us</h3><div class="social">' + [[FACEBOOK_URL, "fa-facebook", "Facebook"], [INSTAGRAM_URL, "fa-instagram", "Instagram"]].map(([u, c, n]) => `<a ${u ? `href="${u}" target="_blank" rel="noopener"` : ""} aria-label="${n}"><i class="fa-brands ${c}"></i></a>`).join("") + '</div></div>');
+        const prepare = $("go").onclick;
+        if (ORDER_URL) $("go").textContent = "Place order";
+        $("go").onclick = async () => {
+            prepare(); if (!ORDER_URL || $("out").hidden) return;
+            $("go").disabled = true; $("msg").textContent = "Sending your order...";
+            try {
+                const r = await fetch(ORDER_URL, { method: "POST", body: JSON.stringify({ name: $("nm").value, phone: $("ph").value, address: $("ad").value, time: $("dt").value, items: cart.map(x => ({ product: P[x.i].n, size: x.z, price: P[x.i].p, off: P[x.i].off, final: sale(P[x.i]) })) }) });
+                const res = await r.json(); if (!res.ok) throw 0;
+                cart = []; draw(); $("msg").textContent = "✅ Order confirmed! Your order number is " + res.id + " and your customer ID is " + res.customer + ". Please save it. We will call you about the delivery charge and time."
+            }
+            catch (e) { $("msg").textContent = "We could not confirm your order. Please send us the message below." }
+            $("go").disabled = false
+        };
+    </script>
+    <style>
+        :root[data-theme=light] {
+            --bg: #fff;
+            color-scheme: light
+        }
+
+        .card,
+        section.box {
+            border: 1px solid #8884
+        }
+
+        #theme {
+            display: block;
+            width: auto;
+            margin: 8px 0 0;
+            border-radius: 30px;
+            background: var(--card);
+            color: var(--ink);
+            border: 1px solid var(--mut);
+            min-height: 40px
+        }
+    </style>
+    <script>
+        document.querySelector("footer > div:nth-child(4)").insertAdjacentHTML("beforeend", '<button id="theme" type="button"></button>');
+        function setTheme(t) { document.documentElement.dataset.theme = t; $("theme").textContent = t === "dark" ? "☀️ Light" : "🌙 Dark"; try { localStorage.theme = t } catch (e) { } }
+        let saved = "light"; try { saved = localStorage.theme || "light" } catch (e) { }
+        setTheme(saved);
+        $("theme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    </script>
+    <style>
+        main,
+        header {
+            max-width: none;
+            width: 100%;
+            padding-left: clamp(12px, 3vw, 48px);
+            padding-right: clamp(12px, 3vw, 48px)
+        }
+
+        footer {
+            padding-left: clamp(16px, 3vw, 48px);
+            padding-right: clamp(16px, 3vw, 48px)
+        }
+
+        img,
+        svg {
+            max-width: 100%
+        }
+
+        p,
+        footer div {
+            overflow-wrap: anywhere
+        }
+
+        @media(min-width:601px) and (max-width:1024px) {
+            #list {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            footer {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:600px) {
+            .hero {
+                padding: 28px 18px;
+                text-align: center
+            }
+
+            #list,
+            footer {
+                grid-template-columns: 1fr
+            }
+
+            h2 {
+                font-size: 1.6rem
+            }
+
+            #toast {
+                width: 90%;
+                text-align: center;
+                white-space: normal
+            }
+
+            .cats {
+                justify-content: center
+            }
+        }
+    </style>
+    <style>
+        header a[href="#cart"] {
+            display: none
+        }
+
+        main,
+        header,
+        footer {
+            padding-left: 10px;
+            padding-right: 10px
+        }
+
+        header {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 6;
+            background: var(--bg);
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        header .cats {
+            position: static;
+            padding: 0;
+            margin-left: auto
+        }
+
+        header .cats button {
+            padding: 8px 16px
+        }
+    </style>
+    <script>document.querySelector("header").append(document.querySelector(".cats"));</script>
+    <style>
+        main,
+        header,
+        footer {
+            padding-left: 35px;
+            padding-right: 35px
+        }
+
+        header {
+            padding-top: 14px;
+            padding-bottom: 14px;
+            border-bottom: 4px solid #c2185b
+        }
+
+        header>strong {
+            font-size: clamp(2rem, 4vw, 2.4rem) !important;
+            line-height: 1
+        }
+
+        .hero {
+            min-height: min(76vh, 640px);
+            align-content: center
+        }
+
+        #list+h2,
+        #bh {
+            font-size: 2rem
+        }
+
+        #bh {
+            margin-top: 40px;
+            border-left: 8px solid #ff2d75;
+            padding-left: 12px
+        }
+
+        #shop {
+            border-left: 8px solid #7b1fa2;
+            padding-left: 12px
+        }
+    </style>
+    <script>
+        $("list").insertAdjacentHTML("afterend", '<h2 id="bh">Best Selling</h2><div class="grid" id="best"></div>');
+        P.forEach((s, i) => { if (!s.best) return; $("best").insertAdjacentHTML("beforeend", `<article class="card"><div class="pic" style="background:${s.bg}">${picture(s)}</div><h3>🔥 ${s.n}</h3><p>${s.d}</p><b>${price(s)}</b><select id="b${i}" aria-label="Size for ${s.n}">${$("z" + i).innerHTML}</select><button type="button" onclick="$('z${i}').value=$('b${i}').value;add(${i})">Add to cart</button></article>`) });
+    </script>
+    <style>
+        footer {
+            text-align: center
+        }
+
+        .social {
+            justify-content: center
+        }
+
+        #theme {
+            margin-left: auto;
+            margin-right: auto
+        }
+    </style>
+    <style>
+        footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start
+        }
+
+        footer>div {
+            flex: 1 1 180px;
+            max-width: 300px
+        }
+
+        footer>small {
+            flex: 0 0 100%
+        }
+
+        #theme {
+            display: inline-block;
+            margin: 0
+        }
+
+        @media(max-width:600px) {
+            footer>div {
+                flex-basis: 100%
+            }
+        }
+    </style>
+    <script>{ const box = document.createElement("div"); box.innerHTML = "<h3>Theme</h3>"; box.append($("theme")); document.querySelector("footer > div:nth-child(4)").after(box) }</script>
+    <style>
+        footer {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 32px 16px;
+            align-items: start;
+            justify-items: center
+        }
+
+        footer>div {
+            width: 100%;
+            max-width: 300px;
+            min-width: 0
+        }
+
+        footer>small {
+            grid-column: 1/-1;
+            width: 100%
+        }
+
+        footer strong,
+        footer h3 {
+            display: block;
+            height: 40px;
+            line-height: 40px;
+            margin: 0 0 12px
+        }
+
+        footer>div p {
+            margin: 0 0 12px
+        }
+
+        footer>div a {
+            padding: 0;
+            line-height: 30px;
+            margin-bottom: 12px
+        }
+
+        footer .social a {
+            margin: 0
+        }
+
+        @media(max-width:1024px) {
+            footer {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+    </style>
+    <style>
+        header>strong {
+            font-size: 2.25rem !important
+        }
+
+        header>strong a {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer
+        }
+
+        @media(max-width:600px) {
+            header>strong {
+                font-size: 1.9rem !important
+            }
+        }
+    </style>
+    <script>{ const logo = document.querySelector("header>strong"); logo.innerHTML = '<a href="#top" aria-label="Cholo home">' + logo.innerHTML + '</a>'; logo.firstChild.onclick = e => { e.preventDefault(); document.querySelector('.cats button[data-c="All"]').click(); $("q").value = ""; $("q").oninput(); scrollTo(0, 0) } }</script>
+    <style>
+        footer strong a {
+            display: inline;
+            margin: 0;
+            line-height: inherit;
+            text-decoration: none
+        }
+    </style>
+    <script>{ const f = document.querySelector("footer strong"); f.innerHTML = '<a href="#top" aria-label="Cholo home">' + f.innerHTML + '</a>'; f.firstChild.onclick = document.querySelector("header>strong a").onclick }</script>
+    <style>
+        @media(max-width:1024px) {
+            .hero {
+                flex-wrap: nowrap;
+                min-height: 0;
+                aspect-ratio: 16/9;
+                align-items: center;
+                align-content: center;
+                text-align: left;
+                padding: clamp(14px, 4vw, 40px);
+                gap: 10px
+            }
+
+            .hero>div {
+                flex: 1 1 0;
+                min-width: 0
+            }
+
+            .hero h1 {
+                font-size: clamp(1.5rem, 7vw, 4.5rem)
+            }
+
+            .hero p {
+                font-size: clamp(.8rem, 2vw, 1.1rem);
+                margin: 8px 0 12px
+            }
+
+            .hero .cta {
+                display: inline-block;
+                font-size: clamp(.8rem, 2vw, 1rem);
+                padding: clamp(8px, 1.5vw, 14px) clamp(14px, 3vw, 28px)
+            }
+        }
+    </style>
+    <style>
+        @media(max-width:1024px) {
+
+            #list,
+            #best {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px
+            }
+        }
+
+        @media(max-width:600px) {
+
+            #list .card,
+            #best .card {
+                padding: 8px;
+                min-width: 0;
+                display: flex;
+                flex-direction: column
+            }
+
+            .card .pic {
+                padding: 4px
+            }
+
+            .card h3 {
+                font-size: 1rem;
+                margin: 8px 0 2px
+            }
+
+            .card p,
+            .card b {
+                font-size: .8rem
+            }
+
+            .card p {
+                margin: 0 0 6px
+            }
+
+            .card select,
+            .card button {
+                font-size: .85rem;
+                padding: 6px;
+                min-height: 40px
+            }
+
+            .card select {
+                margin-top: auto
+            }
+
+            #list .card.off,
+            #list .card[hidden] {
+                display: none
+            }
+        }
+    </style>
+    <style>
+        .card .pic {
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 0
+        }
+
+        .card .pic svg {
+            width: 100%;
+            max-height: 100%;
+            transform: rotate(-8deg) scale(1.12)
+        }
+
+        .card:hover .pic svg {
+            transform: rotate(-12deg) scale(1.18)
+        }
+
+        @media(max-width:600px) {
+            .card .pic {
+                aspect-ratio: 1/1;
+                padding: 0
+            }
+
+            .card .pic svg {
+                transform: rotate(-14deg) scale(1.15)
+            }
+        }
+    </style>
+    <style>
+        main[data-cat] :is(.hero, #bh, #best, #q, #none, section.box:not(#cart)) {
+            display: none
+        }
+
+        main[data-cat] #cart:has(#items>p:only-child):has(#msg:empty) {
+            display: none
+        }
+    </style>
+    <script>{ const all = document.querySelector('.cats button[data-c="All"]'); document.querySelectorAll(".cats button").forEach(b => b.addEventListener("click", () => { const c = b.dataset.c, m = document.querySelector("main"); $("q").value = ""; $("q").oninput(); if (c === "All") delete m.dataset.cat; else m.dataset.cat = c; $("shop").textContent = c === "All" ? "New arrivals" : c + " Sneakers"; scrollTo(0, 0) })); document.querySelectorAll('footer a[href="#shop"],footer a[href="#cart"]').forEach(a => a.addEventListener("click", () => all.click())) }</script>
+    <style>
+        main[data-cat] #shop {
+            text-align: center;
+            border-left: 0;
+            padding-left: 0
+        }
+    </style>
+    <style>
+        main[data-cat] #shop {
+            font-size: clamp(2rem, 6vw, 3.2rem);
+            font-weight: 900
+        }
+
+        main[data-cat] #shop::after {
+            content: "";
+            display: block;
+            width: 140px;
+            height: 7px;
+            margin: 10px auto 0;
+            border-radius: 7px;
+            background: linear-gradient(90deg, #7b1fa2, #ff2d75, #ff7a1a)
+        }
+    </style>
+    <style>
+        #list .card,
+        #best .card {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            column-gap: 8px;
+            align-content: start;
+            text-align: left
+        }
+
+        .card>.pic,
+        .card>select,
+        .card>button {
+            grid-column: 1/-1
+        }
+
+        .card>h3 {
+            grid-column: 1;
+            grid-row: 2;
+            margin: 12px 0 4px
+        }
+
+        .card>p {
+            grid-column: 1;
+            grid-row: 3;
+            margin: 0 0 6px
+        }
+
+        .card>b {
+            grid-column: 2;
+            grid-row: 2/4;
+            align-self: center;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 3px;
+            font-size: 1.35rem;
+            line-height: 1.2;
+            color: #c2185b
+        }
+
+        .card>b s {
+            font-size: .85rem;
+            font-weight: 400;
+            color: var(--mut)
+        }
+
+        .card>b span {
+            font-size: .7rem
+        }
+
+        :root[data-theme=dark] .card>b {
+            color: #d7ff3e
+        }
+
+        @media(max-width:600px) {
+            .card>b {
+                font-size: 1rem !important
+            }
+        }
+
+        #list .card.off,
+        #list .card[hidden] {
+            display: none
+        }
+
+        .card .pic svg,
+        .card .pic svg:is(svg) {
+            transform: rotate(-8deg) scale(.98) !important
+        }
+
+        .card:hover .pic svg {
+            transform: rotate(-12deg) scale(1.03) !important
+        }
+    </style>
+    <style>
+        @media(min-width:1025px) {
+
+            #list,
+            #best {
+                grid-template-columns: repeat(4, minmax(0, 1fr))
+            }
+        }
+
+        #list,
+        #best {
+            align-items: stretch
+        }
+
+        #list .card,
+        #best .card {
+            grid-template-rows: auto auto 1fr auto auto
+        }
+
+        .card>p {
+            min-height: 3em
+        }
+
+        .card>b {
+            min-width: 4.8em
+        }
+    </style>
+    <script>$("contact").style.color = "inherit"; $("contact").innerText = [WHATSAPP && "WhatsApp: " + WHATSAPP, ADDRESS && "Address: " + ADDRESS].filter(Boolean).join("\n");</script>
+</body>
+
+</html>
