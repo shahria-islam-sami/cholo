@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-
+<!-- this is final copy layout -->
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -279,6 +279,20 @@
             scroll-margin-top: 80px
         }
     </style>
+    <style>
+        .card .pic {
+            position: relative
+        }
+
+        .card .pic img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center
+        }
+    </style>
 </head>
 
 <body>
@@ -306,12 +320,6 @@
             <div id="items"></div>
             <h2>Delivery details</h2><label>Name<input id="nm"></label><label>Mobile number<input id="ph"
                     inputmode="tel"></label><label>Full address<textarea id="ad"></textarea></label>
-            <label>Preferred delivery time<select id="dt">
-                    <option>Any time</option>
-                    <option>Morning (9am-12pm)</option>
-                    <option>Afternoon (12pm-5pm)</option>
-                    <option>Evening (5pm-8pm)</option>
-                </select></label>
             <button id="go">Prepare order</button>
             <p id="msg" role="status"></p><textarea id="out" rows="8" hidden aria-label="Order message"></textarea>
             <p id="wa"></p>
@@ -319,7 +327,7 @@
         <section class="box">
             <h2>Size guide</h2>
             <p>Measure your foot from heel to longest toe and message us the length before ordering.</p>
-            <p>Delivery charge, delivery time and exchange terms are confirmed with your order.</p>
+            <p>Free delivery all over Bangladesh. Delivery time and exchange terms are confirmed with your order.</p>
         </section>
     </main>
     <footer>
@@ -333,13 +341,14 @@
         <div>
             <h3>Help</h3>
             <p>Measure from heel to longest toe to find your size.</p>
-            <p>Delivery charge, time and exchange terms are confirmed with your order.</p>
+            <p>Free delivery all over Bangladesh. Time and exchange terms are confirmed with your order.</p>
         </div>
         <div>
             <h3>Contact</h3>
             <p><span id="contact"></span></p>
         </div>
-        <small>© 2027 Cholo. All rights reserved.</small>
+        <small><span style="color:#9e9e9e">Design and Developed by SiS</span><br>© 2027 Cholo. All rights
+            reserved.</small>
     </footer>
     <style>
         footer {
@@ -402,7 +411,7 @@
         });
         function add(i) { cart.push({ i, z: $("z" + i).value }); draw() }
         function del(k) { cart.splice(k, 1); draw() }
-        function total() { return "৳ " + cart.reduce((t, x) => t + sale(P[x.i]), 0) + " + delivery" }
+        function total() { return "৳ " + cart.reduce((t, x) => t + sale(P[x.i]), 0) + " (free delivery)" }
         function draw() {
             $("n").textContent = cart.length; $("out").hidden = true; $("wa").textContent = $("msg").textContent = "";
             $("items").innerHTML = cart.length ? cart.map((x, k) => `<div class="row"><span>${P[x.i].n}, size ${x.z}, ৳ ${sale(P[x.i])}</span><button onclick="del(${k})">Remove</button></div>`).join("") + `<p>Total: ${total()}</p>` : "<p>Your cart is empty.</p>";
@@ -411,7 +420,7 @@
         $("go").onclick = () => {
             const v = ["nm", "ph", "ad"].map(i => $(i).value.trim());
             if (!cart.length || v.some(x => !x)) { $("msg").textContent = "Add a sneaker and fill in all three details."; return }
-            const t = `Cholo order (cash on delivery)\n${cart.map(x => P[x.i].n + ", size " + x.z + ", ৳ " + sale(P[x.i])).join("\n")}\nTotal: ${total()}\nName: ${v[0]}\nMobile: ${v[1]}\nAddress: ${v[2]}\nDelivery time: ${$("dt").value}`;
+            const t = `Cholo order (cash on delivery)\n${cart.map(x => P[x.i].n + ", size " + x.z + ", ৳ " + sale(P[x.i])).join("\n")}\nTotal: ${total()}\nName: ${v[0]}\nMobile: ${v[1]}\nAddress: ${v[2]}`;
             $("out").value = t; $("out").hidden = false;
             $("msg").textContent = "Your order is not sent yet. " + (WHATSAPP ? "Tap the link below and press send." : "Copy this message and send it to the shop.");
             $("wa").innerHTML = WHATSAPP ? `<a target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}">Send order on WhatsApp</a>` : ""
@@ -491,11 +500,11 @@
             prepare(); if (!ORDER_URL || $("out").hidden) return;
             $("go").disabled = true; $("msg").textContent = "Sending your order...";
             try {
-                const r = await fetch(ORDER_URL, { method: "POST", body: JSON.stringify({ name: $("nm").value, phone: $("ph").value, address: $("ad").value, time: $("dt").value, items: cart.map(x => ({ product: P[x.i].n, size: x.z, price: P[x.i].p, off: P[x.i].off, final: sale(P[x.i]) })) }) });
+                const r = await fetch(ORDER_URL, { method: "POST", body: JSON.stringify({ name: $("nm").value, phone: $("ph").value, address: $("ad").value, items: cart.map(x => ({ product: P[x.i].n, size: x.z, price: P[x.i].p, off: P[x.i].off, final: sale(P[x.i]) })) }) });
                 const res = await r.json(); if (!res.ok) throw 0;
-                cart = []; draw(); $("msg").textContent = "✅ Order confirmed! Your order number is " + res.id + " and your customer ID is " + res.customer + ". Please save it. We will call you about the delivery charge and time."
+                cart = []; draw(); $("msg").textContent = "✅ Order confirmed! Your order number is " + res.id + " and your customer ID is " + res.customer + ". Please save it. Free delivery all over Bangladesh. We will call you about the delivery time."
             }
-            catch (e) { $("msg").textContent = "We could not confirm your order. Please send us the message below." }
+            catch (e) { $("msg").textContent = "We could not confirm your order. Please contact us on WhatsApp before trying again." }
             $("go").disabled = false
         };
     </script>
@@ -1037,7 +1046,259 @@
             min-width: 4.8em
         }
     </style>
-    <script>$("contact").style.color = "inherit"; $("contact").innerText = [WHATSAPP && "WhatsApp: " + WHATSAPP, ADDRESS && "Address: " + ADDRESS].filter(Boolean).join("\n");</script>
+    <script>{
+            const c = $("contact"), w = typeof WHATSAPP !== "undefined" ? WHATSAPP : "", m = typeof EMAIL !== "undefined" ? EMAIL : "", ad = typeof ADDRESS !== "undefined" ? ADDRESS : "";
+            c.style.color = "inherit";
+            c.innerHTML = (w ? `<a href="https://wa.me/${w.replace(/\D/g, "")}" target="_blank" rel="noopener">WhatsApp: ${w}</a>` : "WhatsApp: [add number]<br>") + (m ? `<a href="mailto:${m}">Email: ${m}</a>` : "Email: [add email]<br>") + (ad ? "Address: " + ad : "")
+        }</script>
+    <style>
+        @media(max-width:1024px) {
+            footer {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important
+            }
+        }
+
+        footer a {
+            overflow-wrap: anywhere
+        }
+    </style>
+    <style>
+        #big img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: 16px
+        }
+    </style>
+    <script>if (typeof BANNER !== "undefined" && BANNER) $("big").innerHTML = `<img src="images/${BANNER}" alt="Cholo sneakers">`;</script>
+    <style>
+        main:not([data-cat]):not(.searching) #list .card.old {
+            display: none
+        }
+    </style>
+    <script>document.querySelectorAll("#list article").forEach((el, i) => { if (P[i].new === false) el.classList.add("old") });
+        $("q").addEventListener("input", () => document.querySelector("main").classList.toggle("searching", $("q").value.trim() !== ""));
+        document.querySelectorAll(".cats button").forEach(b => b.addEventListener("click", () => document.querySelector("main").classList.remove("searching")));</script>
+    <style>
+        footer .social {
+            display: flex !important;
+            justify-content: center;
+            gap: 16px
+        }
+
+        footer .social a {
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            min-height: 44px;
+            margin: 0
+        }
+
+        footer .social svg {
+            width: 1em !important;
+            height: 1em !important;
+            flex: none
+        }
+    </style>
+    <style>
+        .ci {
+            display: grid;
+            grid-template-columns: 84px minmax(0, 1fr) auto;
+            gap: 6px 14px;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid #8884;
+            border-radius: 14px;
+            text-align: left
+        }
+
+        .ci .th {
+            grid-row: span 2;
+            width: 84px;
+            height: 84px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #eeeae2;
+            display: flex;
+            align-items: center
+        }
+
+        .th img,
+        .th svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .ci b.am {
+            color: #c2185b;
+            font-size: 1.15rem;
+            text-align: right
+        }
+
+        .qty {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        #items .qty button,
+        #items .rm {
+            width: 38px;
+            min-height: 38px;
+            margin: 0;
+            padding: 0;
+            border-radius: 50%
+        }
+
+        #items .rm {
+            width: auto;
+            padding: 0 14px;
+            border-radius: 30px;
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid #8886
+        }
+
+        .sum {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px;
+            border-radius: 14px;
+            background: #ffd9c7;
+            color: #161616;
+            font-weight: 800;
+            font-size: 1.15rem
+        }
+
+        #fab {
+            position: fixed;
+            right: 16px;
+            bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+            width: auto;
+            z-index: 15;
+            border-radius: 40px;
+            padding: 12px 22px;
+            background: #c2185b;
+            color: #fff;
+            box-shadow: 0 6px 20px #0005
+        }
+
+        #fab[hidden] {
+            display: none
+        }
+    </style>
+    <button id="fab" type="button" hidden></button>
+    <script>{
+            const plain = draw;
+            draw = function () {
+                plain(); const g = new Map(); cart.forEach((x, k) => { const key = x.i + "-" + x.z, v = g.get(key) || { i: x.i, z: x.z, q: 0 }; v.q++; v.k = k; g.set(key, v) });
+                if (cart.length) $("items").innerHTML = [...g.values()].map(v => { const s = P[v.i]; return `<div class="ci"><div class="th">${picture(s)}</div><div><strong>${s.n}</strong><br><small>Size ${v.z} · ৳ ${sale(s)} each</small></div><b class="am">৳ ${sale(s) * v.q}</b><div class="qty"><button type="button" aria-label="One less" onclick="del(${v.k})">−</button><span>${v.q}</span><button type="button" aria-label="One more" onclick="more(${v.i},'${v.z}')">+</button></div><button type="button" class="rm" onclick="drop(${v.i},'${v.z}')">Remove</button></div>` }).join("") + `<div class="sum"><span>Total (${cart.length} item${cart.length > 1 ? "s" : ""})</span><span>${total()}</span></div>`;
+                $("fab").hidden = !cart.length; $("fab").textContent = "🛒 View cart (" + cart.length + ")"
+            };
+            window.more = (i, z) => { cart.push({ i, z }); draw() };
+            window.drop = (i, z) => { cart = cart.filter(x => !(x.i === i && x.z === z)); draw() };
+            $("fab").onclick = () => $("cart").scrollIntoView({ behavior: "smooth" });
+            draw()
+        }</script>
+    <style>
+        footer strong a,
+        footer strong a:hover,
+        footer strong a:focus,
+        footer strong a:active {
+            text-decoration: none !important
+        }
+    </style>
+    <style>
+        .ok {
+            margin: 16px auto 0;
+            max-width: 520px;
+            text-align: center;
+            border-radius: 20px;
+            padding: 26px 18px;
+            background: #eafbea;
+            color: #161616;
+            border: 2px solid #36b35a;
+            animation: pop .35s ease-out
+        }
+
+        .ok i {
+            display: block;
+            width: 68px;
+            height: 68px;
+            line-height: 68px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            background: #36b35a;
+            color: #fff;
+            font: 700 38px/68px system-ui
+        }
+
+        .ok h3 {
+            margin: 0 0 14px;
+            font-size: 1.6rem
+        }
+
+        .ids {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center
+        }
+
+        .ids div {
+            flex: 1 1 160px;
+            background: #fff;
+            border: 1px dashed #36b35a;
+            border-radius: 12px;
+            padding: 10px
+        }
+
+        .ids small {
+            display: block;
+            color: #55514a
+        }
+
+        .ids b {
+            font-size: 1.25rem;
+            letter-spacing: 1px
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(.9);
+                opacity: 0
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .ok {
+                animation: none
+            }
+        }
+    </style>
+    <script>new MutationObserver(() => {
+            const m = $("msg"); if (m.querySelector(".ok")) return; const r = m.textContent.match(/order number is (\S+) and your customer ID is ([\w-]+)/); if (!r) return;
+            m.innerHTML = '<div class="ok"><i>✓</i><h3>Order confirmed!</h3><div class="ids"><div><small>Order number</small><b></b></div><div><small>Customer ID</small><b></b></div></div><p>Thank you for shopping with Cholo. Please save these numbers. <strong>Free delivery all over Bangladesh!</strong> We will call you about the delivery time.</p></div>';
+            const b = m.querySelectorAll("b"); b[0].textContent = r[1]; b[1].textContent = r[2]; $("out").hidden = true;["nm", "ph", "ad"].forEach(i => $(i).value = ""); $("out").value = ""; if (m.scrollIntoView) m.scrollIntoView({ behavior: "smooth", block: "center" })
+        }).observe($("msg"), { childList: true })</script>
+    <style>
+        #out {
+            display: none !important
+        }
+
+        #wa {
+            display: none
+        }
+
+        #cart.failed #wa {
+            display: block
+        }
+    </style>
+    <script>new MutationObserver(() => $("cart").classList.toggle("failed", $("msg").textContent.startsWith("We could not confirm"))).observe($("msg"), { childList: true })</script>
 </body>
 
 </html>
